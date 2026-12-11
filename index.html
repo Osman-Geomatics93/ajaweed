@@ -192,6 +192,35 @@
   .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 200ms ease-out; }
   .screen img.on { opacity: 1; }
 
+  /* ---------- Narrated guide (video + chapters) ---------- */
+  .watch { background: var(--invert-bg); color: var(--invert-fg); }
+  .watch .label { color: var(--invert-soft); }
+  .watch .label i { background: var(--gold); }
+  .watch .display { color: var(--invert-fg); }
+  .watch .section-lead { color: var(--invert-soft); }
+  .watch-head { max-width: 760px; }
+  .watch-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s5); row-gap: var(--s5); margin-top: var(--s7); align-items: start; }
+  .player { grid-column: 1 / span 8; position: relative; aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; background: #0B0E0C; box-shadow: 0 0 0 1px var(--invert-line), 0 30px 70px -30px rgba(0, 0, 0, .8); }
+  .player video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #0B0E0C; }
+  .play-cover { position: absolute; inset: 0; z-index: 2; border: 0; padding: 0; cursor: pointer; background: rgba(11, 14, 12, .12); color: #F6F1E8; font: inherit; }
+  .play-cover[hidden] { display: none; }
+  .play-cover .ring { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: clamp(64px, 9vw, 96px); aspect-ratio: 1; border-radius: 50%; background: var(--gold); color: #1A211C; display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(210, 166, 90, .22), 0 16px 40px rgba(0, 0, 0, .45); transition: transform 250ms var(--ease), box-shadow 250ms ease-out; }
+  .play-cover .ring svg { width: 38%; height: 38%; margin-inline-start: 6%; }
+  html[dir="rtl"] .play-cover .ring svg { margin-inline-start: 0; margin-inline-end: 6%; }
+  .play-cover:hover .ring, .play-cover:focus-visible .ring { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(210, 166, 90, .26), 0 16px 40px rgba(0, 0, 0, .45); }
+  html:not(.ready) .play-cover { display: none; }
+  .chapters { grid-column: 9 / span 4; list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .chap { position: relative; width: 100%; min-height: 48px; display: grid; grid-template-columns: 2rem 1fr auto; align-items: center; gap: var(--s3); padding: 8px 12px; border: 0; border-radius: var(--r); background: transparent; color: var(--invert-soft); font: 400 1rem/1.4 var(--body); text-align: start; cursor: pointer; overflow: hidden; transition: background-color 200ms ease-out, color 200ms ease-out; }
+  .chap:hover { background: rgba(246, 241, 232, .06); color: var(--invert-fg); }
+  .chap .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--invert-line); font-size: .8125rem; font-weight: 600; font-feature-settings: "tnum"; }
+  .chap .tm { font-size: .875rem; font-feature-settings: "tnum"; opacity: .8; }
+  .chap .bar { position: absolute; inset-inline: 12px; bottom: 4px; height: 2px; border-radius: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+  html[dir="rtl"] .chap .bar { transform-origin: right; }
+  .chap[aria-current="true"] { background: rgba(246, 241, 232, .09); color: var(--invert-fg); }
+  .chap[aria-current="true"] .n { background: var(--gold); border-color: var(--gold); color: #1A211C; }
+  html:not(.ready) .chap { cursor: default; }
+  .watch-note { grid-column: 1 / span 8; margin: 0; font-size: .875rem; color: var(--invert-soft); }
+
   /* ---------- Village coverage ---------- */
   .vs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s5); row-gap: var(--s5); }
   .vs-head { grid-column: 1 / span 5; }
@@ -272,13 +301,16 @@
     .hero-art { grid-column: 9 / span 4; }
     .wt-panel { grid-column: 1 / span 7; }
     .wt-stage { grid-column: 8 / span 5; }
-    .vs-head, .vs-body, .split-head, .split-body, .panel-main, .panel-side { grid-column: 1 / -1; }
+    .vs-head, .vs-body, .split-head, .split-body, .panel-main, .panel-side, .player, .watch-note { grid-column: 1 / -1; }
+    .chapters { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s3); }
   }
   @media (max-width: 760px) {
     :root { --nav-h: 64px; --t-body: 1.0625rem; }
     .nav-links { display: none; }
     .lang { margin-inline-start: auto; }
-    .hero .wrap, .wt, .vs, .split, .panel-body, footer .wrap { grid-template-columns: minmax(0, 1fr); }
+    .hero .wrap, .wt, .vs, .split, .panel-body, .watch-body, footer .wrap { grid-template-columns: minmax(0, 1fr); }
+    .chapters { grid-template-columns: minmax(0, 1fr); }
+    .watch-body { margin-top: var(--s6); }
     .hero .wrap { row-gap: var(--s6); }
     .hero-copy, .hero-art, .wt-panel, .wt-stage { grid-column: 1 / -1; }
     .hero-title { margin-block: var(--s3) var(--s4); }
@@ -304,7 +336,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .arch { animation: none; }
-    .wt-ind, .wt-path, .wt-path small, .screen img, .btn { transition: none; }
+    .wt-ind, .wt-path, .wt-path small, .screen img, .btn, .play-cover .ring, .chap { transition: none; }
     .wt-live.fade { animation: none; }
   }
 </style>
@@ -327,6 +359,7 @@
     </a>
     <nav class="nav-links" aria-label="الأقسام" data-i18n-aria="navAria">
       <a href="#try" data-i18n="navTry">جرّبه</a>
+      <a href="#watch" data-i18n="navWatch">شاهد</a>
       <a href="#village" data-i18n="navVillage">قريتك</a>
       <a href="#privacy" data-i18n="navPrivacy">الخصوصية</a>
       <a href="#get" data-i18n="navGet">التطبيق</a>
@@ -394,6 +427,39 @@
             <img id="wtImgB" alt="" aria-hidden="true" width="390" height="844">
           </div></div>
         </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Narrated guide: the developer's voice on a real tablet, with chapters -->
+  <section class="watch" id="watch" aria-labelledby="watchTitle">
+    <div class="wrap">
+      <div class="watch-head">
+        <span class="label"><i></i><span data-i18n="watchKicker">شرح بالصوت</span></span>
+        <h2 class="display" id="watchTitle" data-i18n="watchTitle">التطبيق كاملًا، خطوة بخطوة.</h2>
+        <p class="section-lead" data-i18n="watchLead">جولة مسجّلة على جهاز حقيقي بصوت مطوّر التطبيق، من تسجيل الدخول حتى تسليم الغرض. اختر أي فصل للانتقال إليه.</p>
+      </div>
+      <div class="watch-body">
+        <div class="player">
+          <video id="guideVideo" controls preload="none" playsinline poster="assets/video/guide-poster.webp" width="1280" height="720" aria-labelledby="watchTitle">
+            <source src="assets/video/ajaweed-guide-ar-720.mp4" type="video/mp4">
+            <a href="assets/video/ajaweed-guide-ar-720.mp4" data-i18n="watchFallback">شاهد الفيديو</a>
+          </video>
+          <button type="button" class="play-cover" id="guidePlay" aria-label="شغّل الشرح بالصوت، 10 دقائق و28 ثانية" data-i18n-aria="watchPlayAria">
+            <span class="ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+          </button>
+        </div>
+        <ol class="chapters" id="chapters" aria-label="فصول الشرح" data-i18n-aria="chaptersAria">
+          <li><button type="button" class="chap" data-t="61.25"><span class="n">1</span><span data-i18n="ch1">تسجيل الدخول</span><span class="tm">1:01</span><span class="bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="chap" data-t="95.0"><span class="n">2</span><span data-i18n="ch2">تبرّع بغرض</span><span class="tm">1:35</span><span class="bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="chap" data-t="303.5"><span class="n">3</span><span data-i18n="ch3">مراجعة المشرف</span><span class="tm">5:03</span><span class="bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="chap" data-t="376.0"><span class="n">4</span><span data-i18n="ch4">تصفّح التبرعات</span><span class="tm">6:16</span><span class="bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="chap" data-t="440.5"><span class="n">5</span><span data-i18n="ch5">اطلب الغرض</span><span class="tm">7:20</span><span class="bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="chap" data-t="474.5"><span class="n">6</span><span data-i18n="ch6">اقبل الطلب</span><span class="tm">7:54</span><span class="bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="chap" data-t="516.25"><span class="n">7</span><span data-i18n="ch7">بطاقة الاستلام</span><span class="tm">8:36</span><span class="bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="chap" data-t="574.0"><span class="n">8</span><span data-i18n="ch8">تأكيد التسليم</span><span class="tm">9:34</span><span class="bar" aria-hidden="true"></span></button></li>
+        </ol>
+        <p class="watch-note"><span data-i18n="watchMeta">10:28 · بالعربية · 8 فصول</span> · <span data-i18n="watchNote">سُجّل في 7 ديسمبر 2026، فقد تختلف بعض الشاشات قليلًا عن الإصدار الحالي.</span></p>
       </div>
     </div>
   </section>
@@ -524,6 +590,11 @@
     archAlt: 'Illustration of a village by the river under a large tree',
     tryKicker: 'Try how it works', tryTitle: 'Two ways to help, step by step.',
     tryLead: 'Choose your path and move through the steps yourself, with real app screens and an example. Nothing here creates a listing or sends any data.',
+    navWatch: 'Watch', watchKicker: 'Narrated guide', watchTitle: 'The whole app, step by step.',
+    watchLead: 'A walkthrough recorded on a real device in the developer\u2019s voice (in Arabic), from signing in to handing over an item. Pick any chapter to jump to it.',
+    watchFallback: 'Watch the video', watchPlayAria: 'Play the narrated guide, 10 minutes 28 seconds', watchMeta: '10:28 · Arabic · 8 chapters',
+    chaptersAria: 'Guide chapters', ch1: 'Sign in', ch2: 'Give an item', ch3: 'Moderator review', ch4: 'Browse donations', ch5: 'Request the item', ch6: 'Accept the request', ch7: 'Pickup card', ch8: 'Confirm the handover',
+    watchNote: 'Recorded on 7 December 2026, so some screens may differ slightly from the current version.',
     wtPathsAria: 'Choose your path', pathGive: 'I have something to give', pathGiveSub: 'Photograph it and offer it as a gift to your village.',
     pathNeed: 'I need an item', pathNeedSub: 'Ask for it; whoever has the item offers it to you.',
     vsKicker: 'Your village', vsTitle: 'Is my village covered?', vsLead: 'Type your village name in Arabic or English. The search runs inside this page only, and we never ask for your location.',
@@ -891,6 +962,35 @@
     var go = function () { if (window.requestIdleCallback) window.requestIdleCallback(fetchCount, { timeout: 3000 }); else setTimeout(fetchCount, 0); };
     if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
   })();
+
+  // ---------- Narrated guide: big play button, chapters that seek, current chapter ----------
+  var vid = document.getElementById('guideVideo'), cover = document.getElementById('guidePlay');
+  var chaps = Array.prototype.slice.call(document.querySelectorAll('.chap'));
+  var starts = chaps.map(function (b) { return parseFloat(b.dataset.t); });
+  var MAIN_END = 622; // the end card follows the last chapter
+  vid.removeAttribute('controls');
+  function begin(t) {
+    cover.hidden = true; vid.setAttribute('controls', '');
+    var go = function () { if (typeof t === 'number') { try { vid.currentTime = t; } catch (e) {} } var p = vid.play(); if (p && p.catch) p.catch(function () {}); };
+    if (typeof t === 'number' && vid.readyState < 1) { vid.addEventListener('loadedmetadata', function () { vid.currentTime = t; }, { once: true }); var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+    else go();
+  }
+  cover.addEventListener('click', function () { begin(); vid.focus(); });
+  chaps.forEach(function (b) { b.addEventListener('click', function () { begin(parseFloat(b.dataset.t)); }); });
+  vid.addEventListener('play', function () { cover.hidden = true; vid.setAttribute('controls', ''); });
+  var lastIdx = -2;
+  function markChapter() {
+    var t = vid.currentTime, idx = -1;
+    for (var i = 0; i < starts.length; i++) if (t >= starts[i] - 0.05) idx = i;
+    if (idx !== lastIdx) { chaps.forEach(function (b, i) { b.setAttribute('aria-current', String(i === idx)); b.querySelector('.bar').style.transform = 'scaleX(0)'; }); lastIdx = idx; }
+    if (idx >= 0) {
+      var end = idx + 1 < starts.length ? starts[idx + 1] : MAIN_END;
+      var f = Math.max(0, Math.min(1, (t - starts[idx]) / (end - starts[idx])));
+      chaps[idx].querySelector('.bar').style.transform = 'scaleX(' + f.toFixed(3) + ')';
+    }
+  }
+  vid.addEventListener('timeupdate', markChapter);
+  vid.addEventListener('seeked', markChapter);
 
   window.ajwRender = function () { renderWalk(false); renderVillage(false); renderRelease(); };
 
