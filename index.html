@@ -79,7 +79,7 @@
     --ease: cubic-bezier(.16, 1, .3, 1);
     --dur: 600ms;
   }
-  html[lang="en"] { --display: Fraunces, Georgia, serif; --lh-display: 1.04; --track-display: -.02em; --t-h1: clamp(3rem, 5.8vw, 5rem); }
+  html[lang="en"] { --display: Fraunces, Georgia, serif; --lh-display: 1.04; --track-display: -.02em; --t-h1: clamp(2.5rem, 5.8vw, 5rem); }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #0F1210; --raised: #171C19; --ink: rgba(246, 241, 232, .94); --text: rgba(246, 241, 232, .80); --soft: rgba(246, 241, 232, .60);
@@ -161,7 +161,8 @@
   .hero-lead { font-size: var(--t-lead); color: var(--text); max-width: 34ch; margin: 0 0 var(--s7); }
   html[lang="en"] .hero-lead { max-width: 42ch; }
   @media (min-width: 1025px) { html[lang="en"] .hero-copy { grid-column: 1 / span 8; } }
-  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s5) var(--s6); }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+  .hero-status { margin-top: var(--s5); }
   .hero-art { grid-column: 9 / span 4; margin: 0; }
   .arch { position: relative; aspect-ratio: 3 / 4.3; border-radius: 999px 999px var(--r) var(--r); overflow: hidden; background: var(--raised); box-shadow: var(--shadow); }
   .arch img { width: 100%; height: 100%; object-fit: cover; object-position: center 72%; }
@@ -192,27 +193,63 @@
   .way p { margin: 0; max-width: 46ch; }
   .tag-new { font-size: .75rem; font-weight: 600; color: var(--accent); border: 1px solid currentColor; border-radius: var(--r); padding: 0 var(--s2); line-height: 1.6; text-transform: none; letter-spacing: 0; }
 
-  /* Story: Apple-style sticky phone */
-  .story { padding-top: 0; padding-bottom: var(--s8); }
-  .story .wrap { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--s5); }
-  .story-steps { grid-column: 1 / span 5; }
-  .story-stage { grid-column: 8 / span 5; position: sticky; top: 96px; height: calc(100vh - 128px); max-height: 820px; display: grid; place-items: center; }
-  .step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; }
-  .step .num { font-size: 1rem; }
-  .step h3 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); margin-block: var(--s3) var(--s4); }
-  .step p { margin: 0; max-width: 38ch; font-size: var(--t-lead); }
-  .js .step { opacity: .28; transition: opacity 500ms ease-out; }
-  .js .step.active { opacity: 1; }
-  .step .inline-phone { display: none; }
-
   .phone { position: relative; background: var(--phone); border-radius: 15% / 7%; padding: 3.4%; box-shadow: var(--shadow), inset 0 0 0 1.5px var(--phone-edge); }
   .phone::after { content: ""; position: absolute; top: 2.6%; left: 50%; translate: -50% 0; width: 26%; height: 2.4%; background: var(--phone); border-radius: 999px; z-index: 2; }
   .screen { position: relative; aspect-ratio: 390 / 844; border-radius: 12% / 5.6%; overflow: hidden; background: var(--raised); }
   .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .story-stage .phone { width: min(330px, calc((100vh - 180px) * .478)); }
-  .story-stage .screen img { opacity: 0; transform: scale(1.02); transition: opacity 500ms ease-in-out, transform 600ms var(--ease); }
-  .story-stage .screen img.on { opacity: 1; transform: none; }
-  .story-count { position: absolute; bottom: 0; inset-inline-start: 0; color: var(--soft); font-size: var(--t-label); font-feature-settings: "tnum"; }
+
+  /* Secondary button */
+  .btn-ghost { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+  .btn-ghost::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); opacity: 0; transition: opacity 250ms ease-out; }
+  .btn-ghost:hover::before { opacity: .06; }
+  .btn[disabled] { opacity: .38; cursor: default; }
+  .btn[disabled]::before { display: none; }
+
+  /* Try it: visitor-controlled walkthrough */
+  .try .wrap { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--s5); row-gap: var(--s8); }
+  .try-head { grid-column: 1 / span 7; }
+  .wt { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--s5); row-gap: var(--s6); align-items: start; }
+  .wt-paths { grid-column: 1 / span 6; grid-row: 1; display: flex; flex-wrap: wrap; gap: var(--s3); }
+  .wt-panel { grid-column: 1 / span 6; grid-row: 2; }
+  .wt-stage { grid-column: 8 / span 4; grid-row: 1 / span 3; position: relative; margin: 0; }
+  .wt-nav { grid-column: 1 / span 6; grid-row: 3; }
+  .wt-stage .phone { width: min(100%, 300px); margin-inline: auto; }
+  .wt-path { min-height: 48px; padding: 10px 18px; border-radius: var(--r); border: 1px solid var(--line); background: transparent; color: var(--ink); font: 600 1rem/1.3 var(--body); cursor: pointer; display: inline-flex; gap: var(--s2); align-items: center; text-align: start; }
+  .wt-path:hover { border-color: var(--soft); }
+  .wt-path[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .wt-count { display: block; color: var(--soft); font-size: var(--t-label); font-weight: 600; font-feature-settings: "tnum"; min-height: 1.6em; }
+  .wt-title { font-size: var(--t-h3); margin: var(--s2) 0 var(--s3); }
+  .wt-text { margin: 0; max-width: 46ch; min-height: 7.5em; }
+  .wt-example { margin: var(--s5) 0 0; color: var(--soft); font-size: .9375rem; max-width: 46ch; }
+  .wt-nav { display: flex; flex-wrap: wrap; gap: var(--s3); }
+  .wt-nav[hidden] { display: none; }
+  .wt-swap { transition: opacity 180ms ease-out; }
+  .wt.swapping .wt-swap { opacity: 0; }
+
+  /* Is my village covered? */
+  .vs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--s5); row-gap: var(--s5); border-top: 1px solid var(--line); padding-top: var(--s7); }
+  .vs-head { grid-column: 1 / span 5; }
+  .vs-head h3 { font-size: var(--t-h3); }
+  .vs-head p { margin: var(--s3) 0 0; max-width: 40ch; }
+  .vs-body { grid-column: 7 / span 6; }
+  .vs-body label { display: block; font-weight: 600; color: var(--ink); margin-bottom: var(--s2); }
+  .vs-input { width: 100%; min-height: 52px; padding: 0 var(--s4); border-radius: var(--r); border: 1px solid var(--line); background: var(--raised); color: var(--ink); font: 400 1.0625rem var(--body); }
+  .vs-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .vs-result { min-height: 3.5em; margin-top: var(--s4); }
+  .vs-result p { margin: 0 0 var(--s2); }
+  .vs-yes { color: var(--accent); font-weight: 600; }
+  .vs-list { list-style: none; margin: 0; padding: 0; }
+  .vs-list li { padding-block: var(--s2); border-bottom: 1px solid var(--line); }
+  .vs-list .alt { color: var(--soft); }
+  .vs-all { margin-top: var(--s4); }
+  .vs-all summary { cursor: pointer; font-weight: 600; color: var(--ink); min-height: 44px; display: flex; align-items: center; }
+  .vs-note { color: var(--soft); font-size: .875rem; margin: var(--s3) 0 0; }
+
+  /* QR: desktop only, and only once a verified download link exists */
+  .qr { display: none; }
+  @media (min-width: 1025px) and (hover: hover) { .qr.on { display: flex; gap: var(--s4); align-items: center; margin-top: var(--s6); } }
+  .qr svg { width: 112px; height: 112px; background: #FBF8F2; padding: 8px; border-radius: var(--r); flex: none; }
+  .qr p { margin: 0; font-size: .875rem; color: var(--invert-soft); max-width: 20ch; }
 
   /* Privacy: numbered list against a quiet heading */
   .privacy-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -248,6 +285,12 @@
   .closing .app-icon { width: 64px; height: 64px; border-radius: var(--r); margin-bottom: var(--s6); }
   .closing .facts { list-style: none; margin: var(--s6) 0 0; padding: 0; color: var(--invert-soft); font-size: .9375rem; }
   .closing .facts li { padding-block: var(--s3); border-top: 1px solid var(--invert-line); }
+  .closing .install { margin: var(--s6) 0 0; color: var(--invert-soft); font-size: .9375rem; max-width: 44ch; }
+  .closing .install ol { margin: 0; padding-inline-start: 1.25em; }
+  .closing .install[hidden] { display: none; }
+  .closing .install h3 { margin: 0 0 var(--s3); color: var(--invert-fg); font-size: 1rem; font-weight: 600; }
+  .closing .install li { padding-block: var(--s2); }
+  .closing .install li::marker { color: var(--gold); font-weight: 600; }
   @media (prefers-color-scheme: dark) { .closing .panel { box-shadow: var(--shadow); } }
 
   /* Shared-link banner (Firebase /l/{id} only) */
@@ -275,12 +318,14 @@
     .hero-copy { grid-column: 1 / span 8; }
     .hero-art { grid-column: 9 / span 4; }
     .split-head, .split-body { grid-column: 1 / -1; }
-    .story-steps { grid-column: 1 / span 6; }
-    .story-stage { grid-column: 8 / span 5; }
+    .wt-paths, .wt-panel, .wt-nav { grid-column: 1 / span 7; }
+    .wt-stage { grid-column: 9 / span 4; }
+    .vs-head, .vs-body { grid-column: 1 / -1; }
     .closing .panel > div:first-child, .closing .panel > div:last-child { grid-column: 1 / -1; }
   }
   @media (max-width: 760px) {
     :root { --section: 88px; }
+    .hero .wrap, .split, .try .wrap, .wt, .vs, .flow-notes, .closing .panel, footer .wrap { grid-template-columns: minmax(0, 1fr); }
     .nav .wrap { height: 64px; }
     .nav-links { display: none; }
     .lang { margin-inline-start: auto; }
@@ -289,11 +334,11 @@
     .hero-art { width: 76%; justify-self: end; }
     .hero-title { margin-block: var(--s4) var(--s5); }
     .hero-lead { margin-bottom: var(--s6); }
-    .story .wrap { display: block; }
-    .story-stage { display: none; }
-    .js .step { opacity: 1; }
-    .step { min-height: 0; padding-block: var(--s7); border-top: 1px solid var(--line); }
-    .step .inline-phone { display: block; width: min(64%, 260px); margin-top: var(--s6); }
+    .try-head { grid-column: 1 / -1; }
+    .wt-paths, .wt-panel, .wt-stage, .wt-nav { grid-column: 1 / -1; grid-row: auto; }
+    .wt-stage .phone { width: min(62%, 240px); }
+    .wt-text { min-height: 0; }
+    .wt-nav .btn { flex: 1 1 0; justify-content: center; }
     .way { grid-template-columns: 1fr; gap: var(--s3); }
     .privacy-list li { grid-template-columns: 2.5rem 1fr; gap: var(--s4); }
     .flow-notes { row-gap: var(--s6); margin-top: var(--s7); }
@@ -301,12 +346,11 @@
     footer .about, footer nav { grid-column: 1 / -1; justify-content: flex-start; }
   }
   @media (max-width: 400px) {
-    .btn { width: 100%; justify-content: center; }
+    .hero-actions .btn, .closing .btn { width: 100%; justify-content: center; }
   }
   @media (prefers-reduced-motion: reduce) {
     .js .hero-title .line > span, .js .hero-fade, .js .arch, .js .arch img, .js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-    .story-stage .screen img { transition: none; transform: none; }
-    .js .step, .btn svg, .link::after, .btn-primary::before { transition: none; }
+    .wt-swap, .btn svg, .link::after, .btn-primary::before, .btn-ghost::before { transition: none; }
   }
 </style>
 </head>
@@ -329,7 +373,7 @@
     <nav class="nav-links" aria-label="الأقسام" data-i18n-aria="navAria">
       <a href="#ways" data-i18n="navFeatures">المميزات</a>
       <a href="#privacy" data-i18n="navPrivacy">الخصوصية</a>
-      <a href="#how" data-i18n="navHow">كيف يعمل</a>
+      <a href="#try" data-i18n="navTry">جرّبه</a>
       <a href="#get" data-i18n="navGet">التطبيق</a>
     </nav>
     <button class="lang" id="lang" type="button" lang="en" aria-label="Switch to English">English</button>
@@ -345,12 +389,13 @@
         <h1 class="display hero-title" data-i18n="h1"><span class="line"><span style="--i:0">ما لا تحتاجه،</span></span><span class="line"><span style="--i:1">يحتاجه <em>جارك.</em></span></span></h1>
         <p class="hero-lead hero-fade" style="--i:0" data-i18n="lead">أجاويد العسيلات تطبيق يعرض فيه أهل القرى ما لا يحتاجونه هديةً، ويطلبون ما ينقصهم، ويتفقون على الاستلام داخل القرى.</p>
         <div class="hero-actions hero-fade" style="--i:1">
-          <a class="btn btn-primary" href="https://www.facebook.com/ajaweed.alasilat" target="_blank" rel="noopener">
-            <span data-i18n="facebook">تابعنا على فيسبوك</span>
+          <a class="btn btn-primary" data-release="cta" href="https://github.com/Osman-Geomatics93/ajaweed/releases/download/v1.2.0/ajaweed-al-asilat-1.2.0.apk">
+            <span data-release-label>حمّل لأندرويد</span>
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <span class="status"><i></i><span data-i18n="soon">قريبًا على Uptodown · قيد المراجعة</span></span>
+          <a class="btn btn-ghost" href="#try"><span data-i18n="tryBtn">جرّب كيف يعمل</span></a>
         </div>
+        <p class="status hero-status hero-fade" style="--i:2"><i></i><span data-release="status">الإصدار 1.2.0 · مجاني · تنزيل مباشر</span></p>
       </div>
       <figure class="hero-art">
         <div class="arch"><img src="assets/img/village-sky.webp" alt="رسم لقرية على ضفة النهر تحت شجرة كبيرة" data-i18n-alt="archAlt" width="1024" height="1536" fetchpriority="high"></div>
@@ -374,7 +419,7 @@
           </div>
         </article>
         <article class="way reveal" style="--i:1">
-          <span class="label"><span data-i18n="askTag">طلبات</span><span class="tag-new" data-i18n="new">جديد</span></span>
+          <span class="label" data-i18n="askTag">طلبات</span>
           <div>
             <h3 class="display" data-i18n="askTitle">تحتاج غرضًا؟</h3>
             <p data-i18n="askText">اطلبه وسيراه جيرانك. من عنده الغرض يضغط «عندي الغرض»، وتقبل أنت العرض المناسب.</p>
@@ -384,43 +429,49 @@
     </div>
   </section>
 
-  <!-- Story: sticky phone -->
-  <section class="story" aria-label="التطبيق من الداخل" data-i18n-aria="storyAria">
+  <!-- Try it: walkthrough + village lookup -->
+  <section class="try" id="try" aria-labelledby="tryTitle">
     <div class="wrap">
-      <div class="story-steps">
-        <div class="step" data-shot="0">
-          <span class="num">01</span>
-          <h3 class="display" data-i18n="f1Title">تصفّح حسب القرية والفئة</h3>
-          <p data-i18n="f1Text">اختر قريتك ونوع الغرض: أجهزة كهربائية، أثاث، ملابس، أغراض أطفال، كتب وأدوات مدرسية، وغيرها.</p>
-          <div class="inline-phone phone"><div class="screen"><img loading="lazy" src="assets/img/donations-ar.webp" data-src-en="assets/img/donations-en.webp" alt="قائمة التبرعات" data-i18n-alt="altDonations" width="390" height="844"></div></div>
+      <div class="try-head">
+        <span class="label reveal"><i></i><span data-i18n="tryKicker">جرّب كيف يعمل</span></span>
+        <h2 class="display reveal" style="--i:1" id="tryTitle" data-i18n="tryTitle">خطوة بخطوة، بمثال واحد.</h2>
+        <p class="section-lead reveal" style="--i:2" data-i18n="tryLead">اختر طريقك وتنقّل بين الخطوات بنفسك. هذا عرض داخل الصفحة بصور حقيقية من التطبيق ومثال توضيحي: لا يُنشئ إعلانًا ولا يرسل أي بيانات.</p>
+      </div>
+
+      <div class="wt" id="wt">
+        <div class="wt-paths" role="group" aria-label="اختر طريقك" data-i18n-aria="wtPathsAria">
+          <button type="button" class="wt-path" data-path="give" aria-pressed="true"><span data-i18n="pathGive">عندي غرض أتبرّع به</span></button>
+          <button type="button" class="wt-path" data-path="need" aria-pressed="false"><span data-i18n="pathNeed">محتاج غرض</span></button>
         </div>
-        <div class="step" data-shot="1">
-          <span class="num">02</span>
-          <h3 class="display" data-i18n="f2Title">قائمة أو خريطة</h3>
-          <p data-i18n="f2Text">شاهد التبرعات على خريطة قرى العسيلات، أو تصفّحها في قائمة.</p>
-          <div class="inline-phone phone"><div class="screen"><img loading="lazy" src="assets/img/map-ar.webp" data-src-en="assets/img/map-en.webp" alt="خريطة قرى العسيلات" data-i18n-alt="altMap" width="390" height="844"></div></div>
+        <div class="wt-panel">
+          <div class="wt-swap" id="wtLive" aria-live="polite">
+            <span class="wt-count" id="wtCount">الخطوة 1 من 4</span>
+            <h3 class="display wt-title" id="wtTitle">أضف غرضك</h3>
+            <p class="wt-text" id="wtText">من «تبرّع» أضف صورة واحدة على الأقل (حتى 3 صور) من الكاميرا أو المعرض، ثم اكتب اسم الغرض واختر الفئة والحالة: مروحة سقف، أجهزة كهربائية، مستعملة وشغالة كويس.</p>
+          </div>
+          <p class="wt-example" id="wtExample">المثال: مروحة سقف شغالة للاستلام في الحويلة. بيانات توضيحية فقط.</p>
         </div>
-        <div class="step" data-shot="2">
-          <span class="num">03</span>
-          <h3 class="display" data-i18n="f3Title">اعرض غرضك في دقيقة</h3>
-          <p data-i18n="f3Text">حتى ثلاث صور من الكاميرا أو المعرض، ثم اسم الغرض وحالته وقرية الاستلام.</p>
-          <div class="inline-phone phone"><div class="screen"><img loading="lazy" src="assets/img/give-ar.webp" data-src-en="assets/img/give-en.webp" alt="نموذج التبرع بغرض" data-i18n-alt="altGive" width="390" height="844"></div></div>
-        </div>
-        <div class="step" data-shot="3">
-          <span class="num">04</span>
-          <h3 class="display" data-i18n="f4Title">اطلب ما ينقصك</h3>
-          <p data-i18n="f4Text">يبقى طلبك مفتوحًا 14 يومًا ويمكنك تجديده، ويصلك إشعار عندما يعرض عليك أحد غرضه.</p>
-          <div class="inline-phone phone"><div class="screen"><img loading="lazy" src="assets/img/requests-ar.webp" data-src-en="assets/img/requests-en.webp" alt="شاشة الطلبات في التطبيق" data-i18n-alt="altRequests" width="390" height="844"></div></div>
+        <figure class="wt-stage">
+          <div class="phone"><div class="screen wt-swap"><img id="wtImg" src="assets/img/walk/give-1-item-ar.webp" alt="شاشة «تبرّع بغرض» وفيها مروحة سقف من فئة أجهزة كهربائية، مستعملة وشغالة كويس" width="390" height="844" loading="lazy"></div></div>
+        </figure>
+        <div class="wt-nav" id="wtNav">
+          <button type="button" class="btn btn-ghost" id="wtPrev" disabled>السابق</button>
+          <button type="button" class="btn btn-primary" id="wtNext">التالي</button>
         </div>
       </div>
-      <div class="story-stage" aria-hidden="true">
-        <div class="phone"><div class="screen">
-          <img class="on" src="assets/img/donations-ar.webp" data-src-en="assets/img/donations-en.webp" alt="" width="390" height="844">
-          <img loading="lazy" src="assets/img/map-ar.webp" data-src-en="assets/img/map-en.webp" alt="" width="390" height="844">
-          <img loading="lazy" src="assets/img/give-ar.webp" data-src-en="assets/img/give-en.webp" alt="" width="390" height="844">
-          <img loading="lazy" src="assets/img/requests-ar.webp" data-src-en="assets/img/requests-en.webp" alt="" width="390" height="844">
-        </div></div>
-        <span class="story-count" dir="ltr"><span id="storyIndex">01</span> / 04</span>
+
+      <div class="vs" id="village">
+        <div class="vs-head">
+          <h3 class="display" data-i18n="vsTitle">هل التطبيق يعمل في قريتي؟</h3>
+          <p data-i18n="vsLead">اكتب اسم قريتك بالعربية أو بالإنجليزية. البحث يتم داخل الصفحة فقط، ولا نطلب موقعك.</p>
+        </div>
+        <div class="vs-body">
+          <label for="vsInput" data-i18n="vsLabel">اسم القرية</label>
+          <input class="vs-input" id="vsInput" type="search" autocomplete="off" spellcheck="false" dir="auto" placeholder="مثال: الحويلة" data-i18n-ph="vsPh">
+          <div class="vs-result" id="vsResult" aria-live="polite"></div>
+          <details class="vs-all"><summary id="vsAllLabel">كل قرى التطبيق</summary><ul class="vs-list" id="vsList"></ul></details>
+          <p class="vs-note" id="vsNote" hidden></p>
+        </div>
       </div>
     </div>
   </section>
@@ -435,9 +486,9 @@
       </div>
       <div class="split-body">
         <ol class="privacy-list">
-          <li class="reveal"><span class="num">01</span><div><h3 data-i18n="t1Title">مراجعة قبل النشر</h3><p data-i18n="t1Text">كل تبرع وكل طلب يراجعه مشرف قبل أن يظهر للناس.</p></div></li>
+          <li class="reveal"><span class="num">01</span><div><h3 data-i18n="t1Title">مراجعة قبل النشر</h3><p data-i18n="t1Text">كل تبرع يراجعه مشرف قبل أن يظهر للناس.</p></div></li>
           <li class="reveal" style="--i:1"><span class="num">02</span><div><h3 data-i18n="t2Title">رقمك لا يراه الجميع</h3><p data-i18n="t2Text">رقم الهاتف ومكان الاستلام لا يظهران إلا للشخص الذي تتفق معه.</p></div></li>
-          <li class="reveal" style="--i:2"><span class="num">03</span><div><h3 data-i18n="t3Title">اسمك مخفي في الطلبات</h3><p data-i18n="t3Text">لا يظهر اسم صاحب الطلب للعامة.</p></div></li>
+          <li class="reveal" style="--i:2"><span class="num">03</span><div><h3 data-i18n="t3Title">اسمك مخفي في طلبات الأغراض</h3><p data-i18n="t3Text">لا يظهر اسم صاحب طلب الغرض ولا رقمه للعامة.</p></div></li>
           <li class="reveal" style="--i:3"><span class="num">04</span><div><h3 data-i18n="t4Title">بلا إعلانات</h3><p data-i18n="t4Text">لا نعرض إعلانات ولا نبيع بياناتك.</p></div></li>
         </ol>
         <p class="privacy-more reveal"><a class="link" href="https://ajaweed-pilot.web.app/privacy" data-i18n="privacyLink">اقرأ سياسة الخصوصية</a></p>
@@ -459,7 +510,7 @@
       <span class="label reveal"><i></i><span data-i18n="howKicker">كيف يعمل</span></span>
       <p class="display flow reveal" style="--i:1" data-i18n="flow">اعرض أو اطلب<span class="sep">←</span>اتفقا على الاستلام<span class="sep">←</span>سلّم داخل القرية.</p>
       <div class="flow-notes">
-        <div class="reveal"><span class="num">01</span><h3 data-i18n="s1Title">اعرض أو اطلب</h3><p data-i18n="s1Text">انشر غرضًا لا تحتاجه، أو اطلب غرضًا ينقصك. يراجعه المشرفون ثم يظهر لأهل القرى.</p></div>
+        <div class="reveal"><span class="num">01</span><h3 data-i18n="s1Title">اعرض أو اطلب</h3><p data-i18n="s1Text">انشر غرضًا لا تحتاجه، أو اطلب غرضًا عرضه جارك. يراجع المشرفون كل تبرع قبل نشره.</p></div>
         <div class="reveal" style="--i:1"><span class="num">02</span><h3 data-i18n="s2Title">اتفقا على الاستلام</h3><p data-i18n="s2Text">تختار الشخص المناسب، فيظهر له رقم الهاتف لترتيب موعد الاستلام ومكانه.</p></div>
         <div class="reveal" style="--i:2"><span class="num">03</span><h3 data-i18n="s3Title">تسليم داخل القرية</h3><p data-i18n="s3Text">يتم التسليم يدًا بيد داخل قرى العسيلات، ثم يُعلَّم الغرض بأنه سُلِّم.</p></div>
       </div>
@@ -472,18 +523,21 @@
       <div class="panel reveal">
         <div>
           <img class="app-icon" src="assets/img/icon-192.webp" alt="" width="64" height="64" loading="lazy">
-          <h2 class="display" data-i18n="getTitle">قريبًا على Uptodown.</h2>
-          <p data-i18n="getText">التطبيق الآن قيد المراجعة في متجر Uptodown. تابع صفحتنا على فيسبوك لتعرف فور نشره.</p>
+          <h2 class="display" id="getTitle">حمّله الآن.</h2>
+          <p id="getText">مجاني لأجهزة أندرويد 7.0 فأحدث. نزّل الملف من هنا مباشرة وثبّته على هاتفك.</p>
+          <div class="install" id="install" hidden><h3 id="installTitle"></h3><ol id="installSteps"></ol></div>
         </div>
         <div>
-          <a class="btn btn-primary" href="https://www.facebook.com/ajaweed.alasilat" target="_blank" rel="noopener">
-            <span data-i18n="facebook">تابعنا على فيسبوك</span>
+          <a class="btn btn-primary" data-release="cta" href="https://github.com/Osman-Geomatics93/ajaweed/releases/download/v1.2.0/ajaweed-al-asilat-1.2.0.apk">
+            <span data-release-label>حمّل لأندرويد</span>
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
+          <div class="qr" id="qr" aria-hidden="true"></div>
           <ul class="facts">
             <li data-i18n="fineFree">مجاني بالكامل</li>
             <li data-i18n="fineAds">بدون إعلانات</li>
             <li data-i18n="fineAndroid">لأجهزة أندرويد 7.0 فأحدث</li>
+            <li id="fineVersion" hidden></li>
           </ul>
         </div>
       </div>
@@ -498,6 +552,7 @@
       <p data-i18n="footAbout">تطبيق مجاني لتبادل الأغراض هديةً بين أهل قرى العسيلات في السودان.</p>
     </div>
     <nav aria-label="روابط" data-i18n-aria="footAria">
+      <a data-release="footer" href="https://github.com/Osman-Geomatics93/ajaweed/releases/download/v1.2.0/ajaweed-al-asilat-1.2.0.apk">حمّل لأندرويد</a>
       <a href="https://ajaweed-pilot.web.app/privacy" data-i18n="footPrivacy">سياسة الخصوصية</a>
       <a href="https://ajaweed-pilot.web.app/delete-account" data-i18n="footDelete">حذف الحساب</a>
       <a href="https://www.facebook.com/ajaweed.alasilat" target="_blank" rel="noopener" data-i18n="footFacebook">فيسبوك</a>
@@ -511,35 +566,33 @@
 (function () {
   var EN = {
     skip: 'Skip to content', sharedText: 'This is a link to a donation in the Ajaweed Al-Asilat app.', sharedOpen: 'Open in the app',
-    brand: 'Ajaweed Al-Asilat', navAria: 'Sections', navFeatures: 'Features', navPrivacy: 'Privacy', navHow: 'How it works', navGet: 'Get the app',
+    brand: 'Ajaweed Al-Asilat', navAria: 'Sections', navFeatures: 'Features', navPrivacy: 'Privacy', navTry: 'Try it', navGet: 'Get the app',
     eyebrow: 'Free · For the Al-Asilat villages',
     h1: '<span class="line"><span style="--i:0">What you don’t need,</span></span><span class="line"><span style="--i:1">your <em>neighbour</em> does.</span></span>',
     lead: 'Ajaweed Al-Asilat is an app where villagers give away what they no longer need, ask for what they’re missing, and arrange the handover inside the villages.',
-    facebook: 'Follow us on Facebook', soon: 'Coming soon on Uptodown · In review',
+    tryBtn: 'Try how it works',
     archAlt: 'Illustration of a village by the river under a large tree',
     waysKicker: 'Two ways to help', waysTitle: 'Give what you can spare.<br>Ask for what you need.',
     giveTag: 'Donations', giveTitle: 'Have something you don’t need?',
     giveText: 'Take a photo and offer it as a gift to your village. Moderators check it before it’s published, and you choose who receives it.',
-    askTag: 'Requests', new: 'New', askTitle: 'Need something?',
+    askTag: 'Requests', askTitle: 'Need something?',
     askText: 'Ask for it and your neighbours will see it. Whoever has the item taps “I have this item”, and you accept the offer that suits you.',
-    storyAria: 'Inside the app',
-    f1Title: 'Browse by village and category', f1Text: 'Pick your village and the kind of item: appliances, furniture, clothing, kids’ items, books and school supplies, and more.',
-    f2Title: 'List or map', f2Text: 'See donations on a map of the Al-Asilat villages, or browse them as a list.',
-    f3Title: 'Give an item in a minute', f3Text: 'Up to three photos from the camera or gallery, then the item’s name, condition and pickup village.',
-    f4Title: 'Ask for what you’re missing', f4Text: 'Your request stays open for 14 days and can be renewed, and you’re notified when someone offers their item.',
-    altDonations: 'The list of donations', altMap: 'Map of the Al-Asilat villages', altGive: 'The form for giving an item', altRequests: 'The Requests screen of the app',
+    tryKicker: 'Try how it works', tryTitle: 'Step by step, with one example.',
+    tryLead: 'Choose your path and move through the steps yourself. This runs inside the page with real app screens and example data: it creates no listing and sends nothing.',
+    wtPathsAria: 'Choose your path', pathGive: 'I have something to give', pathNeed: 'I need an item',
+    vsTitle: 'Is my village covered?', vsLead: 'Type your village name in Arabic or English. The search runs inside this page only, and we never ask for your location.',
+    vsLabel: 'Village name', vsPh: 'For example: Al-Huwaila',
     trustKicker: 'Trust and privacy', trustTitle: 'Your privacy comes first.', trustLead: 'The app is built so that giving between neighbours stays safe and respectful.',
-    t1Title: 'Checked before publishing', t1Text: 'Every donation and every request is checked by a moderator before anyone sees it.',
+    t1Title: 'Checked before publishing', t1Text: 'Every donation is checked by a moderator before anyone sees it.',
     t2Title: 'Your number stays private', t2Text: 'Your phone number and pickup point are shown only to the person you agree with.',
-    t3Title: 'Your name is hidden on requests', t3Text: 'The name of the person asking is never shown publicly.',
+    t3Title: 'Your name stays hidden on item requests', t3Text: 'The name and number of the person asking for an item are never shown publicly.',
     t4Title: 'No ads', t4Text: 'We don’t show ads or sell your data.', privacyLink: 'Read the privacy policy',
     plateAria: 'Al-Asilat', bandAlt: 'Illustration of a woman handing a basket of fruit to her neighbour in front of a mud-brick house',
     bandText: 'From the people of Al-Asilat, for the people of Al-Asilat.',
     howKicker: 'How it works', flow: 'Offer or ask<span class="sep">→</span>agree on the handover<span class="sep">→</span>hand it over in the village.',
-    s1Title: 'Offer or ask', s1Text: 'Post an item you don’t need, or ask for one you’re missing. Moderators check it, then the villages can see it.',
+    s1Title: 'Offer or ask', s1Text: 'Post an item you don’t need, or ask for one a neighbour has offered. Moderators check every donation before it’s published.',
     s2Title: 'Agree on the handover', s2Text: 'You choose the right person, who then sees the phone number to arrange the time and place of the handover.',
     s3Title: 'Hand it over in the village', s3Text: 'The item changes hands inside the Al-Asilat villages and is then marked as handed over.',
-    getTitle: 'Coming soon on Uptodown.', getText: 'The app is now in review on the Uptodown store. Follow our Facebook page to hear the moment it’s published.',
     fineFree: 'Completely free', fineAds: 'No ads', fineAndroid: 'For Android 7.0 and newer',
     footAbout: 'A free app for giving items as gifts among the people of the Al-Asilat villages in Sudan.', footAria: 'Links',
     footPrivacy: 'Privacy policy', footDelete: 'Delete account', footFacebook: 'Facebook', footContact: 'Contact us',
@@ -568,6 +621,10 @@
       if (el.dataset.arAria === undefined) el.dataset.arAria = el.getAttribute('aria-label');
       el.setAttribute('aria-label', en ? EN[el.dataset.i18nAria] : el.dataset.arAria);
     });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+      if (el.dataset.arPh === undefined) el.dataset.arPh = el.getAttribute('placeholder');
+      el.setAttribute('placeholder', en ? EN[el.dataset.i18nPh] : el.dataset.arPh);
+    });
     document.querySelectorAll('img[data-src-en]').forEach(function (img) {
       if (!img.dataset.srcAr) img.dataset.srcAr = img.getAttribute('src');
       img.setAttribute('src', en ? img.dataset.srcEn : img.dataset.srcAr);
@@ -576,11 +633,266 @@
     btn.textContent = en ? 'العربية' : 'English';
     btn.lang = en ? 'ar' : 'en';
     btn.setAttribute('aria-label', en ? 'التبديل إلى العربية' : 'Switch to English');
+    if (window.ajwRender) window.ajwRender();
   }
+
+
+  // ------------------------------------------------------------------
+  // Release status: the ONE place to change for a new version.
+  // downloadUrl is the APK on the GitHub release of this repo; set it only after
+  // the public file has been downloaded and its SHA-256 checked against the
+  // release record (1.2.0: 5ad0931d...b0a6). Update version/size/date with it.
+  var RELEASE = {
+    status: 'live',
+    downloadUrl: 'https://github.com/Osman-Geomatics93/ajaweed/releases/download/v1.2.0/ajaweed-al-asilat-1.2.0.apk',
+    version: '1.2.0', sizeMb: '65', date: { ar: '11 ديسمبر 2026', en: '11 Dec 2026' },
+    facebookUrl: 'https://www.facebook.com/ajaweed.alasilat'
+  };
+  function releaseLive() {
+    return RELEASE.status === 'live' && /^https:\/\/github\.com\/Osman-Geomatics93\/ajaweed\/releases\/download\/v[0-9.]+\/[a-z0-9.-]+\.apk$/.test(RELEASE.downloadUrl);
+  }
+
+  // Texts drawn by the script (both languages, so state survives a switch).
+  var STR = {
+    ar: {
+      ctaFollow: 'تابع خبر الإطلاق', ctaDownload: 'حمّل لأندرويد',
+      statusReview: 'قريبًا على Uptodown · قيد المراجعة', statusLive: 'الإصدار {v} · مجاني · تنزيل مباشر',
+      getTitleReview: 'قريبًا على Uptodown.', getTextReview: 'التطبيق الآن قيد المراجعة في متجر Uptodown. تابع صفحتنا على فيسبوك لتعرف فور نشره.',
+      getTitleLive: 'حمّله الآن.', getTextLive: 'مجاني لأجهزة أندرويد 7.0 فأحدث. نزّل الملف من هنا مباشرة وثبّته على هاتفك.',
+      factVersion: 'الإصدار {v} · {s} ميغابايت · {d}',
+      installTitle: 'طريقة التثبيت',
+      install: [
+        'اضغط «حمّل لأندرويد» وانتظر حتى يكتمل تنزيل الملف (حوالي {s} ميغابايت).',
+        'افتح الملف من إشعار التنزيل أو من مجلد التنزيلات.',
+        'إذا طلب أندرويد ذلك، اسمح للمتصفح بتثبيت التطبيقات غير المعروفة، ثم ارجع واضغط «تثبيت».',
+        'قد يعرض Google Play Protect تنبيهًا لأن التطبيق ليس من Google Play. يمكنك السماح له بفحص التطبيق، ثم أكمل التثبيت.'
+      ],
+      qrText: 'امسح الرمز بهاتفك لتنزيل التطبيق.',
+      step: 'الخطوة {n} من {t}', prev: 'السابق', next: 'التالي', needCount: 'طلبات الأغراض',
+      example: 'المثال: مروحة سقف شغالة للاستلام في الحويلة. بيانات توضيحية فقط.',
+      needExample: 'متاحة من الإصدار 1.2.0.',
+      vsYes: 'نعم، هذه القرية من قرى التطبيق:', vsYesMany: 'وجدنا هذه القرى في التطبيق:',
+      vsNo: 'لم نجد قرية بهذا الاسم. جرّب كتابة الاسم بطريقة أخرى.',
+      vsAll: 'كل قرى التطبيق ({n})', vsNote: ''
+    },
+    en: {
+      ctaFollow: 'Follow launch updates', ctaDownload: 'Download for Android',
+      statusReview: 'Coming soon on Uptodown · In review', statusLive: 'Version {v} · Free · Direct download',
+      getTitleReview: 'Coming soon on Uptodown.', getTextReview: 'The app is now in review on the Uptodown store. Follow our Facebook page to hear the moment it\u2019s published.',
+      getTitleLive: 'Get it now.', getTextLive: 'Free for Android 7.0 and newer. Download the file here and install it on your phone.',
+      factVersion: 'Version {v} · {s} MB · {d}',
+      installTitle: 'How to install',
+      install: [
+        'Tap \u201cDownload for Android\u201d and wait for the file to finish downloading (about {s} MB).',
+        'Open the file from the download notification or your Downloads folder.',
+        'If Android asks, allow your browser to install unknown apps, then go back and tap \u201cInstall\u201d.',
+        'Google Play Protect may show a warning because the app is not from Google Play. You can let it scan the app, then finish installing.'
+      ],
+      qrText: 'Scan with your phone to download the app.',
+      step: 'Step {n} of {t}', prev: 'Previous', next: 'Next', needCount: 'Item requests',
+      example: 'The example: a working ceiling fan for pickup in Al-Huwaila. Example data only.',
+      needExample: 'Available from version 1.2.0.',
+      vsYes: 'Yes, this village is in the app:', vsYesMany: 'We found these villages in the app:',
+      vsNo: 'We couldn\u2019t find a village with that name. Try spelling it another way.',
+      vsAll: 'All villages in the app ({n})', vsNote: 'English spellings are still being confirmed with the villages.'
+    }
+  };
+  function L() { return root.lang === 'en' ? 'en' : 'ar'; }
+  function t(k) { return STR[L()][k]; }
+
+  // Walkthrough: one example donation, real screens, nothing is sent.
+  var PATHS = {
+    give: [
+      { img: 'give-1-item',
+        ar: ['أضف غرضك', 'من «تبرّع» أضف صورة واحدة على الأقل (حتى 3 صور) من الكاميرا أو المعرض، ثم اكتب اسم الغرض واختر الفئة والحالة: مروحة سقف، أجهزة كهربائية، مستعملة وشغالة كويس.', 'شاشة «تبرّع بغرض» وفيها مروحة سقف من فئة أجهزة كهربائية، مستعملة وشغالة كويس'],
+        en: ['Add your item', 'From \u201cGive\u201d, add at least one photo (up to 3) from the camera or gallery, then type the item\u2019s name and pick its category and condition: a ceiling fan, appliances, used and working.', 'The \u201cGive an item\u201d screen with a ceiling fan in Appliances, used and working'] },
+      { img: 'give-2-village',
+        ar: ['اختر قرية الاستلام', 'اختر «الحويلة»، ثم مكان الاستلام ورقم هاتفك. هذه التفاصيل لا تظهر إلا للشخص الذي تقبله. اختر مدة العرض (3 أو 7 أو 14 يومًا تبدأ من النشر)، ثم اضغط «إرسال للمراجعة».', 'أسفل نموذج التبرع: قرية الاستلام الحويلة، ووصف الوصول، ومدة العرض، وزر إرسال للمراجعة'],
+        en: ['Choose the pickup village', 'Choose \u201cAl-Huwaila\u201d, then the pickup point and your phone number. Only the person you accept will see these. Pick how long to show it (3, 7 or 14 days, counted from publication), then tap \u201cSubmit for review\u201d.', 'Bottom of the give form: pickup village Al-Huwaila, directions, how long to show it, and the Submit for review button'] },
+      { img: 'give-3-review',
+        ar: ['أُرسل للمراجعة، ولم يُنشر بعد', 'يظهر الإعلان في «نشاطي» بحالة «قيد المراجعة». لا يراه غيرك والمشرفون حتى تتم الموافقة عليه، وسنخبرك بالنتيجة.', 'شاشة نشاطي: إعلان مروحة سقف في الحويلة بحالة قيد المراجعة'],
+        en: ['Sent for review, not published yet', 'The listing appears in \u201cMy activity\u201d as \u201cIn review\u201d. Only you and the moderators can see it until it is approved, and you\u2019ll be told the result.', 'My activity: the ceiling fan listing in Al-Huwaila, marked In review'] },
+      { img: 'give-4-published',
+        ar: ['بعد الموافقة: منشور', 'بعد موافقة المشرف يصبح الإعلان منشورًا، ويظهر لأهل القرى في التصفح ويستطيعون طلبه. أنت تختار من يستلمه.', 'صفحة التصفح مفلترة على الحويلة، وفيها مروحة سقف متاحة'],
+        en: ['Approved: published', 'Once a moderator approves it, the listing is published: people in the villages see it in Browse and can ask for it. You choose who receives it.', 'Browse filtered to Al-Huwaila, showing the ceiling fan as available'] }
+    ],
+    need: {
+      img: { ar: 'assets/img/requests-ar.webp', en: 'assets/img/requests-en.webp' },
+      ar: ['اطلب غرضًا', 'اكتب الغرض الذي تحتاجه، فيراجعه المشرفون، ثم يراه جيرانك ويعرض عليك من عنده الغرض بزر «عندي الغرض». يبقى الطلب مفتوحًا 14 يومًا، ويمكن تجديده 7 أيام خلال 7 أيام من انتهائه.', 'شاشة الطلبات في التطبيق'],
+      en: ['Request an item', 'Write the item you need; moderators check it, then your neighbours see it and whoever has the item offers it with \u201cI have this item\u201d. A request stays open for 14 days and can be renewed for 7 days within 7 days after it ends.', 'The Requests screen in the app']
+    }
+  };
+  var wtState = { path: 'give', step: 0 };
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wt = document.getElementById('wt');
+
+  function renderWalk() {
+    var lang = L(), give = wtState.path === 'give';
+    document.querySelectorAll('.wt-path').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.path === wtState.path)); });
+    var img = document.getElementById('wtImg');
+    var count = document.getElementById('wtCount');
+    var d, src;
+    if (give) {
+      var steps = PATHS.give, s = steps[wtState.step];
+      d = s[lang]; src = 'assets/img/walk/' + s.img + '-' + lang + '.webp';
+      count.textContent = t('step').replace('{n}', wtState.step + 1).replace('{t}', steps.length);
+      var next = steps[wtState.step + 1];
+      if (next) new Image().src = 'assets/img/walk/' + next.img + '-' + lang + '.webp';
+    } else {
+      d = PATHS.need[lang]; src = PATHS.need.img[lang];
+      count.textContent = t('needCount');
+    }
+    document.getElementById('wtTitle').textContent = d[0];
+    document.getElementById('wtText').textContent = d[1];
+    img.setAttribute('src', src); img.setAttribute('alt', d[2]);
+    document.getElementById('wtExample').textContent = give ? t('example') : t('needExample');
+    document.getElementById('wtNav').hidden = !give;
+    var prev = document.getElementById('wtPrev'), nxt = document.getElementById('wtNext');
+    prev.textContent = t('prev'); nxt.textContent = t('next');
+    var focused = document.activeElement;
+    prev.disabled = wtState.step === 0;
+    nxt.disabled = wtState.step === PATHS.give.length - 1;
+    if (focused === nxt && nxt.disabled) prev.focus();
+    if (focused === prev && prev.disabled) nxt.focus();
+  }
+  function changeWalk(update) {
+    if (reduceMotion) { update(); renderWalk(); return; }
+    wt.classList.add('swapping');
+    setTimeout(function () { update(); renderWalk(); requestAnimationFrame(function () { wt.classList.remove('swapping'); }); }, 180);
+  }
+  document.querySelectorAll('.wt-path').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.path === wtState.path) return;
+      changeWalk(function () { wtState.path = b.dataset.path; wtState.step = 0; });
+    });
+  });
+  document.getElementById('wtPrev').addEventListener('click', function () {
+    if (wtState.step > 0) changeWalk(function () { wtState.step -= 1; });
+  });
+  document.getElementById('wtNext').addEventListener('click', function () {
+    if (wtState.step < PATHS.give.length - 1) changeWalk(function () { wtState.step += 1; });
+  });
+
+  // Village lookup: the app's own list (tool/admin/data/villages.json, same as
+  // lib/data/villages.dart: id, Arabic name, English name), searched locally.
+  var VILLAGES = [["vlg_01","الشريق","Al-Shureiq"],["vlg_02","الحويلة","Al-Huwaila"],["vlg_03","القويز","Al-Guweiz"],["vlg_04","ودبخيت ود سرار","Wad Bakheet Wad Sarar"],["vlg_05","الدلتية","Al-Daltiya"],["vlg_06","الحسناب","Al-Hasanab"],["vlg_07","القلابات","Al-Gallabat"],["vlg_08","حلة الفردوس","Hillat Al-Firdous"],["vlg_09","الضقلاب","Al-Dagalab"],["vlg_10","المسعودية","Al-Masoudiya"],["vlg_11","السديرة","Al-Sudaira"],["vlg_12","الدومة","All-Domah"],["vlg_13","الفرع","All-Fareia"],["vlg_14","الفرقان","All-Fourghan"],["vlg_15","الدبيبة","All-Debaibah"],["vlg_16","المديمر","All-medaimir"]];
+  function fold(s) {
+    s = String(s || '').toLowerCase()
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627').replace(/\u0629/g, '\u0647').replace(/\u0649/g, '\u064A')
+      .replace(/\u0624/g, '\u0648').replace(/\u0626/g, '\u064A');
+    try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+    s = s.replace(/[^a-z0-9\u0621-\u064A]+/g, '');
+    s = s.replace(/ee/g, 'i').replace(/oo|ou/g, 'u').replace(/y/g, 'i').replace(/([a-z])\1+/g, '$1');
+    return s;
+  }
+  function bare(s) { return s.replace(/^(\u0627\u0644|al|el)(?=.{3})/, ''); }
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return 2;
+    var p = [], i, j;
+    for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var c = [i];
+      for (j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      p = c;
+    }
+    return p[b.length];
+  }
+  var INDEX = VILLAGES.map(function (v) {
+    var names = [v[1], v[2]].concat(v[3] || []);
+    return { v: v, keys: names.map(fold).concat(names.map(function (n) { return bare(fold(n)); })) };
+  });
+  function search(q) {
+    var k = fold(q), kb = bare(k);
+    if (k.length < 2 || /^(ال|al|el)$/.test(k)) return null;
+    var hits = [];
+    INDEX.forEach(function (e) {
+      var score = 9;
+      e.keys.forEach(function (n) {
+        if (n === k || n === kb) score = Math.min(score, 0);
+        else if (n.indexOf(k) === 0 || n.indexOf(kb) === 0) score = Math.min(score, 1);
+        else if (kb.length >= 3 && n.indexOf(kb) > 0) score = Math.min(score, 2);
+        else if (kb.length >= 4 && lev(kb, n) <= 1) score = Math.min(score, 3);
+      });
+      if (score < 9) hits.push({ v: e.v, s: score });
+    });
+    hits.sort(function (a, b) { return a.s - b.s || (a.v[0] < b.v[0] ? -1 : 1); });
+    return hits.slice(0, 5).map(function (h) { return h.v; });
+  }
+  window.ajwVillageSearch = search;
+  function villageItem(v) {
+    var first = L() === 'en' ? v[2] : v[1], second = L() === 'en' ? v[1] : v[2];
+    var li = document.createElement('li');
+    var a = document.createElement('bdi'); a.textContent = first;
+    var b = document.createElement('bdi'); b.textContent = second; b.className = 'alt';
+    li.appendChild(a); li.appendChild(document.createTextNode(' \u00b7 ')); li.appendChild(b);
+    li.dataset.id = v[0];
+    return li;
+  }
+  var vsInput = document.getElementById('vsInput');
+  function renderVillage() {
+    var box = document.getElementById('vsResult'); box.textContent = '';
+    var hits = search(vsInput.value);
+    if (hits) {
+      var msg = document.createElement('p');
+      if (hits.length) {
+        msg.className = 'vs-yes'; msg.textContent = hits.length === 1 ? t('vsYes') : t('vsYesMany');
+        var ul = document.createElement('ul'); ul.className = 'vs-list';
+        hits.forEach(function (v) { ul.appendChild(villageItem(v)); });
+        box.appendChild(msg); box.appendChild(ul);
+      } else { msg.textContent = t('vsNo'); box.appendChild(msg); }
+    }
+    var list = document.getElementById('vsList'); list.textContent = '';
+    VILLAGES.forEach(function (v) { list.appendChild(villageItem(v)); });
+    document.getElementById('vsAllLabel').textContent = t('vsAll').replace('{n}', VILLAGES.length);
+    var note = document.getElementById('vsNote'); note.textContent = t('vsNote'); note.hidden = !t('vsNote');
+  }
+  vsInput.addEventListener('input', renderVillage);
+
+  // Release-dependent buttons, status line, closing panel and QR.
+  var qrDrawn = '';
+  function drawQr(url) {
+    var box = document.getElementById('qr');
+    function go() {
+      if (qrDrawn !== url) {
+        var q = window.qrcode(0, 'M'); q.addData(url); q.make();
+        var n = q.getModuleCount(), d = '';
+        for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+        box.innerHTML = '<svg viewBox="-2 -2 ' + (n + 4) + ' ' + (n + 4) + '" shape-rendering="crispEdges"><path fill="#1A211C" d="' + d + '"/></svg><p></p>';
+        qrDrawn = url;
+      }
+      box.querySelector('p').textContent = t('qrText');
+      box.classList.add('on');
+    }
+    if (window.qrcode) return go();
+    var sc = document.createElement('script'); sc.src = 'assets/js/qrcode.js'; sc.onload = go; document.head.appendChild(sc);
+  }
+  function renderRelease() {
+    var live = releaseLive();
+    var href = live ? RELEASE.downloadUrl : RELEASE.facebookUrl;
+    var label = live ? t('ctaDownload') : t('ctaFollow');
+    document.querySelectorAll('[data-release="cta"], [data-release="footer"]').forEach(function (a) {
+      a.setAttribute('href', href);
+      var span = a.querySelector('[data-release-label]');
+      (span || a).textContent = label;
+    });
+    function fill(s) { return s.replace('{v}', RELEASE.version).replace('{s}', RELEASE.sizeMb).replace('{d}', RELEASE.date[L()]); }
+    document.querySelectorAll('[data-release="status"]').forEach(function (el) { el.textContent = live ? fill(t('statusLive')) : t('statusReview'); });
+    document.getElementById('getTitle').textContent = live ? t('getTitleLive') : t('getTitleReview');
+    document.getElementById('getText').textContent = live ? t('getTextLive') : t('getTextReview');
+    var fact = document.getElementById('fineVersion'); fact.hidden = !live; fact.textContent = live ? fill(t('factVersion')) : '';
+    document.getElementById('install').hidden = !live;
+    document.getElementById('installTitle').textContent = t('installTitle');
+    var ol = document.getElementById('installSteps'); ol.textContent = '';
+    if (live) t('install').forEach(function (s) { var li = document.createElement('li'); li.textContent = fill(s); ol.appendChild(li); });
+    if (live && window.matchMedia('(min-width: 1025px) and (hover: hover)').matches) drawQr(RELEASE.downloadUrl);
+  }
+
+  window.ajwRender = function () { renderWalk(); renderVillage(); renderRelease(); };
 
   var q = new URLSearchParams(location.search).get('lang');
   var lang = q === 'en' || q === 'ar' ? q : (store('lang') || 'ar');
-  if (lang === 'en') apply('en');
+  if (lang === 'en') apply('en'); else window.ajwRender();
   btn.addEventListener('click', function () {
     lang = root.lang === 'en' ? 'ar' : 'en';
     store('lang', lang);
@@ -611,7 +923,6 @@
 
   if (!('IntersectionObserver' in window)) {
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
-    document.querySelectorAll('.step').forEach(function (el) { el.classList.add('active'); });
     return;
   }
   var io = new IntersectionObserver(function (entries) {
@@ -619,21 +930,6 @@
   }, { rootMargin: '0px 0px -10% 0px', threshold: .15 });
   document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
 
-  // Story: the sticky phone shows the screen of the step in the middle of the view.
-  var shots = document.querySelectorAll('.story-stage img');
-  var steps = document.querySelectorAll('.step');
-  var index = document.getElementById('storyIndex');
-  var so = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      var i = +e.target.dataset.shot;
-      steps.forEach(function (s) { s.classList.toggle('active', s === e.target); });
-      shots.forEach(function (s, k) { s.classList.toggle('on', k === i); });
-      index.textContent = '0' + (i + 1);
-    });
-  }, { rootMargin: '-45% 0px -45% 0px' });
-  steps.forEach(function (s) { so.observe(s); });
-  if (steps[0]) steps[0].classList.add('active');
 })();
 </script>
 </body>
