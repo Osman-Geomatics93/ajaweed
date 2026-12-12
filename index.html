@@ -144,9 +144,6 @@
   .hero-lead { font-size: var(--t-lead); max-width: 36ch; margin: 0 0 var(--s6); }
   html[lang="en"] .hero-lead { max-width: 44ch; }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s3); }
-  .dl-wrap { display: flex; flex-direction: column; align-items: stretch; }
-  .dl-count { min-height: 1.6em; margin: var(--s2) 0 0; font-size: .9375rem; line-height: 1.6; color: var(--soft); text-align: center; font-feature-settings: "tnum"; }
-  .dl-count[hidden] { display: none; }
   .hero-status { margin-top: var(--s4); }
   .hero-art { grid-column: 9 / span 4; margin: 0; }
   .arch { position: relative; aspect-ratio: 3 / 4.3; border-radius: 999px 999px var(--r) var(--r); overflow: hidden; background: var(--raised); box-shadow: var(--shadow); animation: art-in 700ms ease-out both; }
@@ -265,33 +262,37 @@
   .panel-main > p { color: var(--invert-soft); font-size: var(--t-lead); max-width: 36ch; margin: var(--s4) 0 var(--s6); }
   .panel .btn-primary { background: var(--invert-fg); color: var(--invert-bg); }
   .panel .btn-primary:hover { background: #fff; }
-  /* Install card (store-style, own branding only: the app is not on Google Play) */
-  .appcard { margin-top: var(--s6); max-width: 30rem; background: rgba(246, 241, 232, .05); border: 1px solid var(--invert-line); border-radius: 12px; padding: var(--s5); }
+  /* Install card (store-style, own branding only: the app is not on Google Play).
+     Used twice: in the hero (page colours) and in the dark download panel. */
+  .appcard { --c-bg: var(--raised); --c-fg: var(--ink); --c-soft: var(--soft); --c-line: var(--line); --c-dev: var(--accent);
+    width: 100%; max-width: 30rem; background: var(--c-bg); border: 1px solid var(--c-line); border-radius: 12px; padding: var(--s5); box-shadow: var(--shadow); }
+  .panel .appcard { --c-bg: rgba(246, 241, 232, .05); --c-fg: var(--invert-fg); --c-soft: var(--invert-soft); --c-line: var(--invert-line); --c-dev: #8FC7A4;
+    margin-top: var(--s6); box-shadow: none; }
   .appcard-head { display: flex; align-items: center; gap: var(--s4); }
-  .appcard-icon { width: 72px; height: 72px; border-radius: 18px; flex: none; background: #FBF8F2; box-shadow: 0 2px 10px rgba(0, 0, 0, .25); }
-  .appcard-name { margin: 0; font: 700 1.25rem/1.3 var(--body); color: var(--invert-fg); }
-  .appcard-dev { margin: 2px 0 0; font-size: .875rem; color: #8FC7A4; font-weight: 600; }
+  .appcard-icon { width: 72px; height: 72px; border-radius: 18px; flex: none; background: #FBF8F2; box-shadow: 0 2px 10px rgba(0, 0, 0, .18); }
+  .appcard-name { margin: 0; font: 700 1.25rem/1.3 var(--body); color: var(--c-fg); }
+  .appcard-dev { margin: 2px 0 0; font-size: .875rem; color: var(--c-dev); font-weight: 600; }
   .appcard-stats { display: flex; margin: var(--s5) 0; padding: 0; }
   .appcard-stats > div { flex: 1 1 0; min-width: 0; text-align: center; padding-inline: var(--s2); display: flex; flex-direction: column-reverse; }
-  .appcard-stats > div + div { border-inline-start: 1px solid var(--invert-line); }
+  .appcard-stats > div + div { border-inline-start: 1px solid var(--c-line); }
   .appcard-stats > div[hidden] { display: none; }
-  .appcard-stats dd { margin: 0; font: 700 1rem/1.4 var(--body); color: var(--invert-fg); font-feature-settings: "tnum"; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
-  .appcard-stats dt { margin-top: 2px; font-size: .8125rem; color: var(--invert-soft); }
-  .panel .appcard-btn { width: 100%; background: var(--accent); color: var(--on-accent); border-radius: 999px; min-height: 56px; box-shadow: 0 6px 18px -6px rgba(46, 107, 79, .6); transition: background-color 200ms ease-out, box-shadow 200ms ease-out, transform 200ms ease-out; }
-  .panel .appcard-btn:hover { background: var(--accent-hover, #357A5A); transform: translateY(-1px); box-shadow: 0 10px 24px -8px rgba(46, 107, 79, .7); }
-  .panel .appcard-btn:active { transform: translateY(0); }
+  .appcard-stats dd { margin: 0; font: 700 1rem/1.4 var(--body); color: var(--c-fg); font-feature-settings: "tnum"; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+  .appcard-stats dt { margin-top: 2px; font-size: .8125rem; color: var(--c-soft); }
+  .appcard .appcard-btn, .panel .appcard .appcard-btn { width: 100%; background: var(--accent); color: var(--on-accent); border-radius: 999px; min-height: 56px; box-shadow: 0 6px 18px -6px rgba(46, 107, 79, .6); transition: background-color 200ms ease-out, box-shadow 200ms ease-out, transform 200ms ease-out; }
+  .appcard .appcard-btn:hover, .panel .appcard .appcard-btn:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 10px 24px -8px rgba(46, 107, 79, .7); }
+  .appcard .appcard-btn:active { transform: translateY(0); }
   .appcard-btn svg { transition: transform 200ms ease-out; }
   .appcard-btn:hover svg { transform: translateY(2px); }
-  .appcard-fine { margin: var(--s3) 0 0; text-align: center; font-size: .875rem; color: var(--invert-soft); }
+  .appcard-fine { margin: var(--s3) 0 0; text-align: center; font-size: .875rem; color: var(--c-soft); }
   @media (max-width: 480px) {
     .appcard { padding: var(--s4); }
     .appcard-head { gap: var(--s3); }
     .appcard-icon { width: 56px; height: 56px; border-radius: 14px; }
     .appcard-name { font-size: 1.125rem; }
     .appcard-stats { margin: var(--s4) 0; }
-    .appcard-stats > div { padding-inline: var(--s1, 4px); }
+    .appcard-stats > div { padding-inline: 4px; }
   }
-  @media (prefers-reduced-motion: reduce) { .panel .appcard-btn, .appcard-btn svg { transition: none; transform: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .appcard .appcard-btn, .appcard-btn svg { transition: none; transform: none !important; } }
   .install h3 { margin: 0 0 var(--s3); color: var(--invert-fg); font: 600 1.125rem/1.5 var(--body); }
   .install ol { margin: 0; padding-inline-start: 1.25em; color: var(--invert-soft); }
   .install li { padding-block: var(--s2); }
@@ -401,12 +402,24 @@
         <h1 class="display hero-title" data-i18n="h1"><span class="line">ما لا تحتاجه،</span><span class="line">يحتاجه <em>جارك.</em></span></h1>
         <p class="hero-lead" data-i18n="lead">أجاويد العسيلات تطبيق يعرض فيه أهل القرى ما لا يحتاجونه هديةً، ويطلبون ما ينقصهم، ويتفقون على الاستلام داخل القرى.</p>
         <div class="hero-actions">
-          <div class="dl-wrap">
-            <a class="btn btn-primary" data-release="cta" href="https://github.com/Osman-Geomatics93/ajaweed/releases/latest">
+          <div class="appcard">
+            <div class="appcard-head">
+              <img class="appcard-icon" src="assets/img/icon-192.webp" alt="" width="72" height="72">
+              <div>
+                <p class="appcard-name" data-i18n="brand">أجاويد العسيلات</p>
+                <p class="appcard-dev" data-i18n="cardDev">عثمان اسامه احمد ابراهيم</p>
+              </div>
+            </div>
+            <dl class="appcard-stats">
+              <div class="js-size" hidden><dt data-i18n="cardSize">الحجم</dt><dd class="js-size-val"></dd></div>
+              <div><dt data-i18n="cardOs">أندرويد</dt><dd>7.0+</dd></div>
+              <div class="js-dl" hidden><dt data-i18n="cardDl">التنزيلات</dt><dd class="js-dl-val"></dd></div>
+            </dl>
+            <a class="btn btn-primary appcard-btn" data-release="cta" href="https://github.com/Osman-Geomatics93/ajaweed/releases/latest">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
               <span data-release-label>حمّل لأندرويد</span>
             </a>
-            <p class="dl-count" id="dlCount" hidden></p>
+            <p class="appcard-fine js-fine">مجاني · بدون إعلانات</p>
           </div>
           <a class="btn btn-ghost" href="#try"><span data-i18n="tryBtn">جرّب كيف يعمل</span></a>
         </div>
@@ -567,15 +580,15 @@
                 </div>
               </div>
               <dl class="appcard-stats">
-                <div id="statSize" hidden><dt data-i18n="cardSize">الحجم</dt><dd id="statSizeVal"></dd></div>
+                <div class="js-size" hidden><dt data-i18n="cardSize">الحجم</dt><dd class="js-size-val"></dd></div>
                 <div><dt data-i18n="cardOs">أندرويد</dt><dd>7.0+</dd></div>
-                <div id="statDl" hidden><dt data-i18n="cardDl">التنزيلات</dt><dd id="statDlVal"></dd></div>
+                <div class="js-dl" hidden><dt data-i18n="cardDl">التنزيلات</dt><dd class="js-dl-val"></dd></div>
               </dl>
               <a class="btn btn-primary appcard-btn" data-release="cta" href="https://github.com/Osman-Geomatics93/ajaweed/releases/latest">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
                 <span data-release-label>حمّل لأندرويد</span>
               </a>
-              <p class="appcard-fine" id="cardFine">مجاني · بدون إعلانات</p>
+              <p class="appcard-fine js-fine">مجاني · بدون إعلانات</p>
             </div>
           </div>
           <div class="panel-side">
@@ -704,7 +717,6 @@
       getTitleLive: 'حمّله الآن.', getTextLive: 'مجاني لأجهزة أندرويد 7.0 فأحدث. نزّل الملف من هنا مباشرة وثبّته على هاتفك.',
       factVersion: 'الإصدار {v} · {s} ميغابايت · {d}',
       cardFine: 'مجاني · بدون إعلانات', cardFineLive: 'مجاني · بدون إعلانات · الإصدار {v} · {d}',
-      dlCount: 'تنزيلات هذا الإصدار: {n}',
       installTitle: 'طريقة التثبيت',
       install: [
         'اضغط «حمّل لأندرويد» وانتظر حتى يكتمل تنزيل الملف (حوالي {s} ميغابايت).',
@@ -729,7 +741,6 @@
       getTitleLive: 'Get it now.', getTextLive: 'Free for Android 7.0 and newer. Download the file here and install it on your phone.',
       factVersion: 'Version {v} · {s} MB · {d}',
       cardFine: 'Free · No ads', cardFineLive: 'Free · No ads · Version {v} · {d}',
-      dlCount: 'Downloads of this version: {n}',
       installTitle: 'How to install',
       install: [
         'Tap “Download for Android” and wait for the file to finish downloading (about {s} MB).',
@@ -944,9 +955,9 @@
     document.getElementById('getTitle').textContent = on ? t('getTitleLive') : t('getTitleReview');
     document.getElementById('getText').textContent = on ? t('getTextLive') : t('getTextReview');
     // Install card: size chip and version in the fine print only for a live release.
-    document.getElementById('statSize').hidden = !on;
-    document.getElementById('statSizeVal').textContent = on ? RELEASE.sizeMb + ' MB' : '';
-    document.getElementById('cardFine').textContent = on ? fill(t('cardFineLive')) : t('cardFine');
+    all('.js-size').forEach(function (el) { el.hidden = !on; });
+    all('.js-size-val').forEach(function (el) { el.textContent = on ? RELEASE.sizeMb + ' MB' : ''; });
+    all('.js-fine').forEach(function (el) { el.textContent = on ? fill(t('cardFineLive')) : t('cardFine'); });
     document.getElementById('install').hidden = !on;
     document.getElementById('installTitle').textContent = t('installTitle');
     var ol = document.getElementById('installSteps'); ol.textContent = '';
@@ -972,15 +983,12 @@
     try { return new Intl.NumberFormat(L() === 'ar' ? 'ar-u-nu-arab' : 'en-US').format(n); } catch (e) { return String(n); }
   }
   function renderCount() {
-    var el = document.getElementById('dlCount');
-    // Card chip: only with a real count (never an empty placeholder).
-    var chip = document.getElementById('statDl'), known = releaseLive() && validCount(dlValue);
-    chip.hidden = !known;
-    document.getElementById('statDlVal').textContent = known ? formatCount(dlValue) : '';
-    if (!releaseLive()) { el.hidden = true; el.textContent = ''; return; }
-    el.hidden = false; // the line keeps its height even while empty
-    el.textContent = dlValue === null ? '' : t('dlCount').replace('{n}', formatCount(dlValue));
+    // Downloads chip on both install cards: only with a real count (never an empty placeholder).
+    var known = releaseLive() && validCount(dlValue);
+    all('.js-dl').forEach(function (el) { el.hidden = !known; });
+    all('.js-dl-val').forEach(function (el) { el.textContent = known ? formatCount(dlValue) : ''; });
   }
+  function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
   function fetchCount() {
     var m = RELEASE.downloadUrl.match(GH);
     if (!releaseLive() || !m || !window.fetch) return;
